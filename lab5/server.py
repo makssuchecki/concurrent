@@ -39,7 +39,7 @@ def main():
     try:
         while dziala:
             try:
-                dane, pid = kolejka_we.receive(True, 0)   # typ 0 = dowolny komunikat
+                dane, pid = kolejka_we.receive(True, 0)
             except sysv_ipc.Error:
                 break
             slowo = dane.decode().strip()

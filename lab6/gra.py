@@ -94,7 +94,7 @@ for tura in range(1, 4):
         print('Wygrałeś turę')
     else:
         print('Przegrałeś turę')
-    print('Wynik: Gracz 1', wynik1, ':', wynik2, 'Gracz 2')
+    print('Wynik: Gracz 1:', wynik1, ',', 'Gracz 2:', wynik2)
 
 print('Koniec gry')
 
