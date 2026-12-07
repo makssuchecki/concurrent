@@ -11,12 +11,11 @@ OPOZNIENIE = 2
 SLOWNIK = {
     "kot": "cat",
     "pies": "dog",
-    "dom": "house",
-    "drzewo": "tree",
-    "książka": "book",
-    "woda": "water",
-    "słońce": "sun",
     "komputer": "computer",
+    "kolejka": "queue",
+    "wpółbieżne": "concurrent",
+    "pyton": "python",
+    "słowo": "word",
 }
 
 
