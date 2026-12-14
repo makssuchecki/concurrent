@@ -9,8 +9,6 @@ KLUCZ_WY = 12
 OPOZNIENIE = 2  
 
 SLOWNIK = {
-    "kot": "cat",
-    "pies": "dog",
     "komputer": "computer",
     "kolejka": "queue",
     "wpółbieżne": "concurrent",

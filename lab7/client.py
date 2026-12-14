@@ -1,6 +1,3 @@
-# Klient UDP gry papier-kamień-nożyce
-# Port klienta przydziela system (brak bind()) - serwer rozróżnia graczy po porcie.
-
 import socket
 
 SERWER = ("127.0.0.1", 5001)
@@ -8,11 +5,10 @@ BUF_SIZE = 1024
 
 NAZWY = {"p": "papier", "k": "kamień", "n": "nożyce"}
 KONIEC = "koniec"
-BIJE = {"p": "k", "k": "n", "n": "p"}   # klucz bije wartość
+BIJE = {"p": "k", "k": "n", "n": "p"}   
 
 
 def wynik(a, b):
-    """1 - wygrywa a, -1 - wygrywa b, 0 - remis"""
     if a == b:
         return 0
     return 1 if BIJE[a] == b else -1
@@ -20,7 +16,6 @@ def wynik(a, b):
 
 def main():
     sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    # bez bind() - system nada wolny port przy pierwszym sendto()
 
     moje, jego = 0, 0
     runda = 1
@@ -47,7 +42,7 @@ def main():
         print("Czekam na wybór przeciwnika...")
         try:
             odpB, _ = sock.recvfrom(BUF_SIZE)
-        except ConnectionResetError:   # Windows: serwer nie działa
+        except ConnectionResetError: 
             print("Serwer nie odpowiada")
             break
         odp = odpB.decode()

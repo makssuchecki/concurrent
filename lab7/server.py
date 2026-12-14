@@ -1,8 +1,3 @@
-# Serwer UDP gry papier-kamień-nożyce
-# Uruchamiany jako pierwszy. Obsługuje jedną parę graczy naraz.
-# Komunikaty (tekst): "p" (papier), "k" (kamień), "n" (nożyce), "koniec".
-# Odpowiedzi serwera: wybór przeciwnika ("p"/"k"/"n"), "koniec" lub "zajete".
-
 import socket
 
 IP = "127.0.0.1"
@@ -11,11 +6,10 @@ BUF_SIZE = 1024
 
 NAZWY = {"p": "papier", "k": "kamień", "n": "nożyce"}
 KONIEC = "koniec"
-BIJE = {"p": "k", "k": "n", "n": "p"}   # klucz bije wartość
+BIJE = {"p": "k", "k": "n", "n": "p"}
 
 
 def wynik(a, b):
-    """1 - wygrywa a, -1 - wygrywa b, 0 - remis"""
     if a == b:
         return 0
     return 1 if BIJE[a] == b else -1
@@ -25,7 +19,7 @@ def wyslij(sock, tekst, adres):
     try:
         sock.sendto(tekst.encode(), adres)
     except OSError:
-        pass   # klient mógł już zamknąć gniazdo
+        pass   
 
 
 def pokaz_punkty(gracze, punkty):
@@ -39,17 +33,15 @@ def main():
     print(f"Serwer UDP działa na {IP}:{PORT}")
     print("Czekam na dwóch graczy...")
 
-    gracze = []    # adresy (IP, port) graczy w kolejności zgłoszenia
-    punkty = {}    # adres -> punkty
-    wybory = {}    # adres -> wybór w bieżącej rundzie
+    gracze = []   
+    punkty = {}  
+    wybory = {}   
     runda = 1
 
     while True:
         try:
             komB, adres = sock.recvfrom(BUF_SIZE)
         except ConnectionResetError:
-            # Windows zgłasza tu błąd, jeśli wcześniej wysłaliśmy coś
-            # do klienta, który już zamknął gniazdo - ignorujemy
             continue
 
         kom = komB.decode(errors="replace").strip().lower()
@@ -58,7 +50,6 @@ def main():
             print(f"Nieznany komunikat {kom!r} od {adres} - pomijam")
             continue
 
-        # rejestracja gracza po numerze portu
         if adres not in gracze:
             if len(gracze) == 2:
                 print(f"Odrzucam {adres} - trwa gra innej pary")
@@ -77,13 +68,12 @@ def main():
         print(f"[runda {runda}] Gracz {nr} wysłał wybór")
 
         if len(wybory) < 2:
-            continue   # czekamy na drugiego gracza
+            continue 
 
         g1, g2 = gracze
         w1, w2 = wybory[g1], wybory[g2]
 
-        # zakończenie gry - obejmuje wszystkie 3 przypadki:
-        # obaj "koniec", najpierw "koniec" potem ruch, najpierw ruch potem "koniec"
+
         if KONIEC in (w1, w2):
             kto = [i + 1 for i, w in enumerate((w1, w2)) if w == KONIEC]
             print(f"Gracz(e) {kto} zakończył(li) grę. Wynik końcowy:")
@@ -107,7 +97,6 @@ def main():
         else:
             opis = "remis"
 
-        # każdy dostaje wybór przeciwnika
         wyslij(sock, w2, g1)
         wyslij(sock, w1, g2)
 
